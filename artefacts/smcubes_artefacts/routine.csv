@@ -1,0 +1,906 @@
+ROUTINE_ID,DOCUMENT_URL,ROUTINE_TYPE,MAINTENANCE_AGENCY_ID,NAME,CODE,DESCRIPTION,ALGORITHM,ANNEX,VALID_FROM,VALID_TO
+R_F_18.02.c,,GEN,FREEBIRD,R_F_18.02.c,R_F_18.02.c,Generating F_18.02.c - Commercial Real Estate (CRE) loans and additional information on loans secured by immovable property (III),"Update TableCube
+set
+INSTRMNT_TYP_PRDCT = INSTRMNT_TYP_PRDCT,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN,
+INSTTTNL_SCTR = INSTTTNL_SCTR,
+ENTRPRS_SZ = ENTRPRS_SZ,
+CMMRCL_RL_ESTT_LN_INDCTR = CMMRCL_RL_ESTT_LN_INDCTR,
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_FNNCL_ASST_INSTRMNT_ANNX_V,
+CLLTRLZD = CLLTRLZD,
+CRRNT_LTV_RT_BND = CRRNT_LTV_RT_BND,
+GRNT_MXMM_AMNT_CNSDRD = GRNT_MXMM_AMNT_CNSDRD,
+PRFRMNG_STTS = PRFRMNG_STTS;",,2026-03-01,9999-12-31
+R_F_18.02.c_ALL,,GEN,FREEBIRD,R_F_18.02.c_ALL,R_F_18.02.c_ALL,Generating common rules for F_18.02.c - Commercial Real Estate (CRE) loans and additional information on loans secured by immovable property (III),"Select *
+where
+FNRP_RPRTNG_SCHM in (FNRP_RPRTNG_SCHM_1, FNRP_RPRTNG_SCHM_2, FNRP_RPRTNG_SCHM_3);",,2026-03-01,9999-12-31
+R_F_18.02.c_C0330,,GEN,FREEBIRD,R_F_18.02.c_C0330,R_F_18.02.c_C0330,Generating F_18.02.c - Maximum amount of the collateral or guarantee that can be considered: Collateral received and financial guarantees received: Financial guarantees received on performing exposures,"Update DataPointCube
+set
+GRNT_MXMM_AMNT_CNSDRD = PRTCTN_ALLCTD_VL,
+PRFRMNG_STTS = CRDT_QLTY_11
+where
+PRTCTN_ALLCTD_VL > 0
+and
+(
+(PRFRMNG_STTS = CRDT_QLTY_11 --Source cube INSTRMNT_RL_EIL. PRFRMNG_STTS refers to the exposure secured by the Financial guarantee. Accordingly, the condition applies to those items where the INSTRUMENT_ID in INSTRMNT_RL_EIL (for the items selected through the Row conditions) matches the INSTRUMENT_ID in INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT_EIL
+and
+(INSTRMNT_TYP_PRDCT in 
+(
+TYP_INSTRMNT_14, 
+TYP_INSTRMNT_6, 
+TYP_INSTRMNT_7, 
+TYP_INSTRMNT_9
+) --  INSTRMNT_TYP_PRDCT refers to the financial guarantee or Credit derivative covering the exposure. Accordingly, the condition applies to those items where the CLLTRL_INSTRMNT_ID in INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT_EIL matches the INSTRUMENT_ID in INSTRMNT_EIL  (for the items selected through the Row conditions)
+or
+(INSTRMNT_TYP_PRDCT in 
+(
+TYP_INSTRMNT_5, 
+TYP_INSTRMNT_8, 
+TYP_INSTRMNT_10
+)
+and TYP_RSK = TYP_RSK_4))
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6)
+or
+(DBT_SCRTY_PRFRMNG_STTS_TYP = SCRTY_EXCHNG_TRDBL_DRVTV_TYP_19 --DBT_SCRTY_PRFRMNG_STTS_TYP refers to the exposure secured by the Financial guarantee. Accordingly, the condition applies to those items where the INSTRUMENT_ID in SCRTY_EXCHNG_TRDBL_DRVTV_EIL (for the items selected through the Row conditions) matches the INSTRUMENT_ID in FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT_EIL
+and INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_13 --  INSTRMNT_TYP_PRDCT refers to the financial guarantee covering the exposure. Accordingly, the condition applies to those items where the CLLTRL_INSTRMNT_ID in INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT_EIL  matches the INSTRUMENT_ID in INSTRMNT_EIL (for the items selected through the Row conditions)
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6)
+);",,2026-03-01,9999-12-31
+R_F_18.02.c_C0340,,GEN,FREEBIRD,R_F_18.02.c_C0340,R_F_18.02.c_C0340,Generating F_18.02.c - Maximum amount of the collateral or guarantee that can be considered: Collateral received and financial guarantees received: Financial guarantees received on non-performing exposures,"Update DataPointCube
+set
+GRNT_MXMM_AMNT_CNSDRD = PRTCTN_ALLCTD_VL,
+PRFRMNG_STTS = CRDT_QLTY_1
+where
+PRTCTN_ALLCTD_VL > 0
+and
+(
+(PRFRMNG_STTS = CRDT_QLTY_1 --Source cube INSTRMNT_RL_EIL. PRFRMNG_STTS refers to the exposure secured by the Financial guarantee. Accordingly, the condition applies to those items where the INSTRUMENT_ID in INSTRMNT_RL_EIL (for the items selected through the Row conditions) matches the INSTRUMENT_ID in INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT_EIL
+and
+(INSTRMNT_TYP_PRDCT in 
+(
+TYP_INSTRMNT_14, 
+TYP_INSTRMNT_6, 
+TYP_INSTRMNT_7, 
+TYP_INSTRMNT_9
+) --  INSTRMNT_TYP_PRDCT refers to the financial guarantee or Credit derivative covering the exposure. Accordingly, the condition applies to those items where the CLLTRL_INSTRMNT_ID in INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT_EIL matches the INSTRUMENT_ID in INSTRMNT_EIL  (for the items selected through the Row conditions)
+or
+(INSTRMNT_TYP_PRDCT in 
+(
+TYP_INSTRMNT_5, 
+TYP_INSTRMNT_8, 
+TYP_INSTRMNT_10
+)
+and TYP_RSK = TYP_RSK_4))
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6)
+or
+(DBT_SCRTY_PRFRMNG_STTS_TYP = SCRTY_EXCHNG_TRDBL_DRVTV_TYP_20 --DBT_SCRTY_PRFRMNG_STTS_TYP refers to the exposure secured by the Financial guarantee. Accordingly, the condition applies to those items where the INSTRUMENT_ID in SCRTY_EXCHNG_TRDBL_DRVTV_EIL (for the items selected through the Row conditions) matches the INSTRUMENT_ID in FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT_EIL
+and INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_13 --  INSTRMNT_TYP_PRDCT refers to the financial guarantee covering the exposure. Accordingly, the condition applies to those items where the CLLTRL_INSTRMNT_ID in INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT_EIL  matches the INSTRUMENT_ID in INSTRMNT_EIL (for the items selected through the Row conditions)
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6)
+);",,2026-03-01,9999-12-31
+R_F_18.02.c_R0010,,GEN,FREEBIRD,R_F_18.02.c_R0010,R_F_18.02.c_R0010,Generating F_18.02.c - Non-financial corporations: Commercial real estate (CRE) loans to small and medium-sized enterprises,"Update DataPointCube
+set
+Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1491,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_711,
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S11,
+ENTRPRS_SZ = SZ_10,
+CMMRCL_RL_ESTT_LN_INDCTR = CMMRCL_RL_ESTT_LN_INDCTR_1 
+where
+(INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_1020, TYP_INSTRMNT_1022, TYP_INSTRMNT_1023, TYP_INSTRMNT_120, TYP_INSTRMNT_130, TYP_INSTRMNT_140, TYP_INSTRMNT_162, TYP_INSTRMNT_163, TYP_INSTRMNT_51, TYP_INSTRMNT_80, TYP_INSTRMNT_511, TYP_INSTRMNT_512, TYP_INSTRMNT_522, TYP_INSTRMNT_1202) 
+and
+INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_34, ABSTRCT_INSTRMNT_RL_TYP_35)
+and
+CMMRCL_RL_ESTT_LN_INDCTR = CMMRCL_RL_ESTT_LN_INDCTR_1
+and
+(
+ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_44, ACCNTNG_CLSSFCTN_49, ACCNTNG_CLSSFCTN_7, ACCNTNG_CLSSFCTN_9, ACCNTNG_CLSSFCTN_77, ACCNTNG_CLSSFCTN_73, ACCNTNG_CLSSFCTN_74)
+or
+(ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_41, ACCNTNG_CLSSFCTN_4, ACCNTNG_CLSSFCTN_8, ACCNTNG_CLSSFCTN_6)
+and HLD_SL_INDCTR = HLD_SL_INDCTR_2)
+)
+and
+(
+(ENTTY_RL_TYP in 
+(
+ENTTY_RL_TYP_20,
+ENTTY_RL_TYP_28
+) -- Seller; Loan debtor
+and MN_DBTR_INDCTR = MN_DBTR_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_27  -- Deposit taking corporation
+and MN_DPST_TKNG_CRPRTN_INDCTR = MN_DPST_TKNG_CRPRTN_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_19  -- Lessee
+and MN_LSS_INDCTR = MN_LSS_INDCTR_1)
+and INSTTTNL_SCTR  = INSTTTNL_SCTR_S11
+and ENTRPRS_SZ in (SZ_3, SZ_2, SZ_4)
+);",,2026-03-01,9999-12-31
+R_F_18.02.c_R0020,,GEN,FREEBIRD,R_F_18.02.c_R0020,R_F_18.02.c_R0020,Generating F_18.02.c - Non-financial corporations: Commercial real estate (CRE) loans to non-financial corporations other than SMEs,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1491,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_711,
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S11,
+ENTRPRS_SZ = SZ_1,
+CMMRCL_RL_ESTT_LN_INDCTR = CMMRCL_RL_ESTT_LN_INDCTR_1 
+where
+(INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_1020, TYP_INSTRMNT_1022, TYP_INSTRMNT_1023, TYP_INSTRMNT_120, TYP_INSTRMNT_130, TYP_INSTRMNT_140, TYP_INSTRMNT_162, TYP_INSTRMNT_163, TYP_INSTRMNT_51, TYP_INSTRMNT_80, TYP_INSTRMNT_511, TYP_INSTRMNT_512, TYP_INSTRMNT_522, TYP_INSTRMNT_1202) 
+and
+INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_34, ABSTRCT_INSTRMNT_RL_TYP_35)
+and
+CMMRCL_RL_ESTT_LN_INDCTR = CMMRCL_RL_ESTT_LN_INDCTR_1
+and
+(
+ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_44, ACCNTNG_CLSSFCTN_49, ACCNTNG_CLSSFCTN_7, ACCNTNG_CLSSFCTN_9, ACCNTNG_CLSSFCTN_77, ACCNTNG_CLSSFCTN_73, ACCNTNG_CLSSFCTN_74)
+or
+(ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_41, ACCNTNG_CLSSFCTN_4, ACCNTNG_CLSSFCTN_8, ACCNTNG_CLSSFCTN_6)
+and HLD_SL_INDCTR = HLD_SL_INDCTR_2)
+)
+and
+(
+(ENTTY_RL_TYP in 
+(
+ENTTY_RL_TYP_20,
+ENTTY_RL_TYP_28
+) -- Seller; Loan debtor
+and MN_DBTR_INDCTR = MN_DBTR_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_27  -- Deposit taking corporation
+and MN_DPST_TKNG_CRPRTN_INDCTR = MN_DPST_TKNG_CRPRTN_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_19  -- Lessee
+and MN_LSS_INDCTR = MN_LSS_INDCTR_1)
+and INSTTTNL_SCTR  = INSTTTNL_SCTR_S11
+and ENTRPRS_SZ = SZ_1
+);",,2026-03-01,9999-12-31
+R_F_18.02.c_R0030,,GEN,FREEBIRD,R_F_18.02.c_R0030,R_F_18.02.c_R0030,Generating F_18.02.c - Non-financial corporations: Loans collateralised by commercial immovable property,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_711,
+INSTTTNL_SCTR = INSTTTNL_SCTR_S11,
+CLLTRLZD = CLLTRLZD_11 -- Collateralized by commercial immovable property
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117
+and
+(
+ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_44, ACCNTNG_CLSSFCTN_49, ACCNTNG_CLSSFCTN_7, ACCNTNG_CLSSFCTN_9, ACCNTNG_CLSSFCTN_77, ACCNTNG_CLSSFCTN_73, ACCNTNG_CLSSFCTN_74)
+or
+(ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_41, ACCNTNG_CLSSFCTN_4, ACCNTNG_CLSSFCTN_8, ACCNTNG_CLSSFCTN_6)
+and HLD_SL_INDCTR = HLD_SL_INDCTR_2)
+)
+and INSTTTNL_SCTR = INSTTTNL_SCTR_S11
+and (
+(ENTTY_RL_TYP in 
+(
+ENTTY_RL_TYP_20,
+ENTTY_RL_TYP_28
+) -- Seller; Loan debtor [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_DBTR_INDCTR = MN_DBTR_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_27  -- Deposit taking corporation [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_DPST_TKNG_CRPRTN_INDCTR = MN_DPST_TKNG_CRPRTN_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_19  -- Lessee [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_LSS_INDCTR = MN_LSS_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_8  -- Issuer [Cube: SCRTY_ENTTY_RL_ASSGNMNT_EIL]
+and PRMRY_ISSR_INDCTR = PRMRY_ISSR_INDCTR_1))
+and CLLTRL_RL_TYP = CLLTRL_RL_TYP_1 -- Collateral received [Cube: CLLTRL_RL_EIL]
+and exists ( -- Check wether for each instrument there exists at least one related collateral of immovable property type, regardless of other collaterals.
+select * -- Source cube: CLLTRL_EIL
+where CLLTRL_TYP in 
+(
+TYP_PRTCTN_10, 
+TYP_PRTCTN_106, 
+TYP_PRTCTN_107, 
+TYP_PRTCTN_108
+) -- Commercial real estate collateral; Offices and commercial premises not related to land collateral; Land excluding agriculture; Land including agriculture 
+); -- Note on collateral linkage: The variable CLLTRL_TYP refers to collateral records (CLLTRL_ID) stored in CLLTRL_EIL. The applicable collateral is determined based on the relationship between exposures and collateral defined in the data model. For Loans and Advances, collateral is associated with the covered instruments via INSTRMNT_CLLTRL_ASSGNMNT_EIL. Therefore, the collateral conditions (e.g. on CLLTRL_TYP) apply only to collateral linked to the instruments selected by the filtering criteria above. 
+--For exposures treated as Loans but represented as Non‑negotiable Debt Securities, collateral is associated via LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT_EIL, where CLLTRL_ID corresponds to a SCRTY_ID. In this case, the collateral conditions apply to collateral linked to the selected security positions. The conditions using EXISTS / NOT EXISTS are therefore to be evaluated at the level of each relevant Loan and Advance instrument or security position, based on these relationships.",,2026-03-01,9999-12-31
+R_F_18.02.c_R0040,,GEN,FREEBIRD,R_F_18.02.c_R0040,R_F_18.02.c_R0040,Generating F_18.02.c - Non-financial corporations: Loans collateralised by commercial immovable property: Of which: Loans with LTV ratio higher than 60% and less than or equal to 80%,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_711,
+INSTTTNL_SCTR = INSTTTNL_SCTR_S11,
+CRRNT_LTV_RT_BND = LTV_RT_BND_1,
+CLLTRLZD = CLLTRLZD_11 -- Collateralized by commercial immovable property
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117
+and
+(
+ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_44, ACCNTNG_CLSSFCTN_49, ACCNTNG_CLSSFCTN_7, ACCNTNG_CLSSFCTN_9, ACCNTNG_CLSSFCTN_77, ACCNTNG_CLSSFCTN_73, ACCNTNG_CLSSFCTN_74)
+or
+(ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_41, ACCNTNG_CLSSFCTN_4, ACCNTNG_CLSSFCTN_8, ACCNTNG_CLSSFCTN_6)
+and HLD_SL_INDCTR = HLD_SL_INDCTR_2)
+)
+and INSTTTNL_SCTR = INSTTTNL_SCTR_S11
+and (
+(ENTTY_RL_TYP in 
+(
+ENTTY_RL_TYP_20,
+ENTTY_RL_TYP_28
+) -- Seller; Loan debtor [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_DBTR_INDCTR = MN_DBTR_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_27  -- Deposit taking corporation [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_DPST_TKNG_CRPRTN_INDCTR = MN_DPST_TKNG_CRPRTN_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_19  -- Lessee [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_LSS_INDCTR = MN_LSS_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_8  -- Issuer [Cube: SCRTY_ENTTY_RL_ASSGNMNT_EIL]
+and PRMRY_ISSR_INDCTR = PRMRY_ISSR_INDCTR_1))
+and CRRNT_LTV_RT in (0.6, 0.8]
+and CLLTRL_RL_TYP = CLLTRL_RL_TYP_1 -- Collateral received [Cube: CLLTRL_RL_EIL]
+and exists ( -- Check wether for each instrument there exists at least one related collateral of immovable property type, regardless of other collaterals.
+select * -- Source cube: CLLTRL_EIL
+where CLLTRL_TYP in 
+(
+TYP_PRTCTN_10, 
+TYP_PRTCTN_106, 
+TYP_PRTCTN_107, 
+TYP_PRTCTN_108
+) -- Commercial real estate collateral; Offices and commercial premises not related to land collateral; Land excluding agriculture; Land including agriculture 
+); -- Note on collateral linkage: The variable CLLTRL_TYP refers to collateral records (CLLTRL_ID) stored in CLLTRL_EIL. The applicable collateral is determined based on the relationship between exposures and collateral defined in the data model. For Loans and Advances, collateral is associated with the covered instruments via INSTRMNT_CLLTRL_ASSGNMNT_EIL. Therefore, the collateral conditions (e.g. on CLLTRL_TYP) apply only to collateral linked to the instruments selected by the filtering criteria above.
+-- For exposures treated as Loans but represented as Non‑negotiable Debt Securities, collateral is associated via LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT_EIL, where CLLTRL_ID corresponds to a SCRTY_ID. In this case, the collateral conditions apply to collateral linked to the selected security positions. The conditions using EXISTS / NOT EXISTS are therefore to be evaluated at the level of each relevant Loan and Advance instrument or security position, based on these relationships.",,2026-03-01,9999-12-31
+R_F_18.02.c_R0050,,GEN,FREEBIRD,R_F_18.02.c_R0050,R_F_18.02.c_R0050,Generating F_18.02.c - Non-financial corporations: Loans collateralised by commercial immovable property: Of which: Loans with LTV ratio higher than 80% and less than or equal to 100%,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_711,
+INSTTTNL_SCTR = INSTTTNL_SCTR_S11,
+CRRNT_LTV_RT_BND = LTV_RT_BND_2,
+CLLTRLZD = CLLTRLZD_11 -- Collateralized by commercial immovable property
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117
+and
+(
+ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_44, ACCNTNG_CLSSFCTN_49, ACCNTNG_CLSSFCTN_7, ACCNTNG_CLSSFCTN_9, ACCNTNG_CLSSFCTN_77, ACCNTNG_CLSSFCTN_73, ACCNTNG_CLSSFCTN_74)
+or
+(ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_41, ACCNTNG_CLSSFCTN_4, ACCNTNG_CLSSFCTN_8, ACCNTNG_CLSSFCTN_6)
+and HLD_SL_INDCTR = HLD_SL_INDCTR_2)
+)
+and INSTTTNL_SCTR = INSTTTNL_SCTR_S11
+and (
+(ENTTY_RL_TYP in 
+(
+ENTTY_RL_TYP_20,
+ENTTY_RL_TYP_28
+) -- Seller; Loan debtor [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_DBTR_INDCTR = MN_DBTR_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_27  -- Deposit taking corporation [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_DPST_TKNG_CRPRTN_INDCTR = MN_DPST_TKNG_CRPRTN_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_19  -- Lessee [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_LSS_INDCTR = MN_LSS_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_8  -- Issuer [Cube: SCRTY_ENTTY_RL_ASSGNMNT_EIL]
+and PRMRY_ISSR_INDCTR = PRMRY_ISSR_INDCTR_1))
+and CRRNT_LTV_RT in (0.8, 1]
+and CLLTRL_RL_TYP = CLLTRL_RL_TYP_1 -- Collateral received [Cube: CLLTRL_RL_EIL]
+and exists ( -- Check wether for each instrument there exists at least one related collateral of immovable property type, regardless of other collaterals.
+select * -- Source cube: CLLTRL_EIL
+where CLLTRL_TYP in 
+(
+TYP_PRTCTN_10, 
+TYP_PRTCTN_106, 
+TYP_PRTCTN_107, 
+TYP_PRTCTN_108
+) -- Commercial real estate collateral; Offices and commercial premises not related to land collateral; Land excluding agriculture; Land including agriculture 
+); -- Note on collateral linkage: The variable CLLTRL_TYP refers to collateral records (CLLTRL_ID) stored in CLLTRL_EIL. The applicable collateral is determined based on the relationship between exposures and collateral defined in the data model. For Loans and Advances, collateral is associated with the covered instruments via INSTRMNT_CLLTRL_ASSGNMNT_EIL. Therefore, the collateral conditions (e.g. on CLLTRL_TYP) apply only to collateral linked to the instruments selected by the filtering criteria above.
+-- For exposures treated as Loans but represented as Non‑negotiable Debt Securities, collateral is associated via LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT_EIL, where CLLTRL_ID corresponds to a SCRTY_ID. In this case, the collateral conditions apply to collateral linked to the selected security positions. The conditions using EXISTS / NOT EXISTS are therefore to be evaluated at the level of each relevant Loan and Advance instrument or security position, based on these relationships.",,2026-03-01,9999-12-31
+R_F_18.02.c_R0060,,GEN,FREEBIRD,R_F_18.02.c_R0060,R_F_18.02.c_R0060,Generating F_18.02.c - Non-financial corporations: Loans collateralised by commercial immovable property: Of which: Loans with LTV ratio higher than 100%,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_711,
+INSTTTNL_SCTR = INSTTTNL_SCTR_S11,
+CRRNT_LTV_RT_BND = LTV_RT_BND_3,
+CLLTRLZD = CLLTRLZD_11 -- Collateralized by commercial immovable property
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117
+and
+(
+ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_44, ACCNTNG_CLSSFCTN_49, ACCNTNG_CLSSFCTN_7, ACCNTNG_CLSSFCTN_9, ACCNTNG_CLSSFCTN_77, ACCNTNG_CLSSFCTN_73, ACCNTNG_CLSSFCTN_74)
+or
+(ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_41, ACCNTNG_CLSSFCTN_4, ACCNTNG_CLSSFCTN_8, ACCNTNG_CLSSFCTN_6)
+and HLD_SL_INDCTR = HLD_SL_INDCTR_2)
+)
+and INSTTTNL_SCTR = INSTTTNL_SCTR_S11
+and (
+(ENTTY_RL_TYP in 
+(
+ENTTY_RL_TYP_20,
+ENTTY_RL_TYP_28
+) -- Seller; Loan debtor [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_DBTR_INDCTR = MN_DBTR_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_27  -- Deposit taking corporation [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_DPST_TKNG_CRPRTN_INDCTR = MN_DPST_TKNG_CRPRTN_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_19  -- Lessee [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_LSS_INDCTR = MN_LSS_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_8  -- Issuer [Cube: SCRTY_ENTTY_RL_ASSGNMNT_EIL]
+and PRMRY_ISSR_INDCTR = PRMRY_ISSR_INDCTR_1))
+and CRRNT_LTV_RT > 1
+and CLLTRL_RL_TYP = CLLTRL_RL_TYP_1 -- Collateral received [Cube: CLLTRL_RL_EIL]
+and exists ( -- Check wether for each instrument there exists at least one related collateral of immovable property type, regardless of other collaterals.
+select * -- Source cube: CLLTRL_EIL
+where CLLTRL_TYP in 
+(
+TYP_PRTCTN_10, 
+TYP_PRTCTN_106, 
+TYP_PRTCTN_107, 
+TYP_PRTCTN_108
+) -- Commercial real estate collateral; Offices and commercial premises not related to land collateral; Land excluding agriculture; Land including agriculture 
+); -- Note on collateral linkage: The variable CLLTRL_TYP refers to collateral records (CLLTRL_ID) stored in CLLTRL_EIL. The applicable collateral is determined based on the relationship between exposures and collateral defined in the data model. For Loans and Advances, collateral is associated with the covered instruments via INSTRMNT_CLLTRL_ASSGNMNT_EIL. Therefore, the collateral conditions (e.g. on CLLTRL_TYP) apply only to collateral linked to the instruments selected by the filtering criteria above.
+-- For exposures treated as Loans but represented as Non‑negotiable Debt Securities, collateral is associated via LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT_EIL, where CLLTRL_ID corresponds to a SCRTY_ID. In this case, the collateral conditions apply to collateral linked to the selected security positions. The conditions using EXISTS / NOT EXISTS are therefore to be evaluated at the level of each relevant Loan and Advance instrument or security position, based on these relationships.",,2026-03-01,9999-12-31
+R_F_18.02.c_R0070,,GEN,FREEBIRD,R_F_18.02.c_R0070,R_F_18.02.c_R0070,Generating F_18.02.c - Households: Loans collateralised by residential immovable property,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_711,
+INSTTTNL_SCTR = INSTTTNL_SCTR_S1_A,
+CLLTRLZD = CLLTRLZD_11 -- Collateralized by commercial immovable property
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117
+and
+(
+ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_44, ACCNTNG_CLSSFCTN_49, ACCNTNG_CLSSFCTN_7, ACCNTNG_CLSSFCTN_9, ACCNTNG_CLSSFCTN_77, ACCNTNG_CLSSFCTN_73, ACCNTNG_CLSSFCTN_74)
+or
+(ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_41, ACCNTNG_CLSSFCTN_4, ACCNTNG_CLSSFCTN_8, ACCNTNG_CLSSFCTN_6)
+and HLD_SL_INDCTR = HLD_SL_INDCTR_2)
+)
+and INSTTTNL_SCTR in 
+(
+INSTTTNL_SCTR_S14_A, 
+INSTTTNL_SCTR_S14_B, 
+INSTTTNL_SCTR_S15
+)
+and (
+(ENTTY_RL_TYP in 
+(
+ENTTY_RL_TYP_20,
+ENTTY_RL_TYP_28
+) -- Seller; Loan debtor [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_DBTR_INDCTR = MN_DBTR_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_27  -- Deposit taking corporation [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_DPST_TKNG_CRPRTN_INDCTR = MN_DPST_TKNG_CRPRTN_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_19  -- Lessee [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_LSS_INDCTR = MN_LSS_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_8  -- Issuer [Cube: SCRTY_ENTTY_RL_ASSGNMNT_EIL]
+and PRMRY_ISSR_INDCTR = PRMRY_ISSR_INDCTR_1))
+and CLLTRL_RL_TYP = CLLTRL_RL_TYP_1 -- Collateral received [Cube: CLLTRL_RL_EIL]
+and exists ( -- Check wether for each instrument there exists at least one related collateral of immovable property type, regardless of other collaterals.
+select * -- Source cube: CLLTRL_EIL
+where CLLTRL_TYP in 
+(
+TYP_PRTCTN_10, 
+TYP_PRTCTN_106, 
+TYP_PRTCTN_107, 
+TYP_PRTCTN_108
+) -- Commercial real estate collateral; Offices and commercial premises not related to land collateral; Land excluding agriculture; Land including agriculture 
+); -- Note on collateral linkage: The variable CLLTRL_TYP refers to collateral records (CLLTRL_ID) stored in CLLTRL_EIL. The applicable collateral is determined based on the relationship between exposures and collateral defined in the data model. For Loans and Advances, collateral is associated with the covered instruments via INSTRMNT_CLLTRL_ASSGNMNT_EIL. Therefore, the collateral conditions (e.g. on CLLTRL_TYP) apply only to collateral linked to the instruments selected by the filtering criteria above.
+-- For exposures treated as Loans but represented as Non‑negotiable Debt Securities, collateral is associated via LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT_EIL, where CLLTRL_ID corresponds to a SCRTY_ID. In this case, the collateral conditions apply to collateral linked to the selected security positions. The conditions using EXISTS / NOT EXISTS are therefore to be evaluated at the level of each relevant Loan and Advance instrument or security position, based on these relationships.",,2026-03-01,9999-12-31
+R_F_18.02.c_R0080,,GEN,FREEBIRD,R_F_18.02.c_R0080,R_F_18.02.c_R0080,Generating F_18.02.c - Households: Loans collateralised by residential immovable property: Of which: Loans with LTV ratio higher than 60% and less than or equal to 80%,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_711,
+INSTTTNL_SCTR = INSTTTNL_SCTR_S1_A,
+CRRNT_LTV_RT_BND = LTV_RT_BND_1,
+CLLTRLZD = CLLTRLZD_11 -- Collateralized by commercial immovable property
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117
+and
+(
+ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_44, ACCNTNG_CLSSFCTN_49, ACCNTNG_CLSSFCTN_7, ACCNTNG_CLSSFCTN_9, ACCNTNG_CLSSFCTN_77, ACCNTNG_CLSSFCTN_73, ACCNTNG_CLSSFCTN_74)
+or
+(ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_41, ACCNTNG_CLSSFCTN_4, ACCNTNG_CLSSFCTN_8, ACCNTNG_CLSSFCTN_6)
+and HLD_SL_INDCTR = HLD_SL_INDCTR_2)
+)
+and INSTTTNL_SCTR in 
+(
+INSTTTNL_SCTR_S14_A, 
+INSTTTNL_SCTR_S14_B, 
+INSTTTNL_SCTR_S15
+)
+and (
+(ENTTY_RL_TYP in 
+(
+ENTTY_RL_TYP_20,
+ENTTY_RL_TYP_28
+) -- Seller; Loan debtor [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_DBTR_INDCTR = MN_DBTR_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_27  -- Deposit taking corporation [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_DPST_TKNG_CRPRTN_INDCTR = MN_DPST_TKNG_CRPRTN_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_19  -- Lessee [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_LSS_INDCTR = MN_LSS_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_8  -- Issuer [Cube: SCRTY_ENTTY_RL_ASSGNMNT_EIL]
+and PRMRY_ISSR_INDCTR = PRMRY_ISSR_INDCTR_1))
+and CRRNT_LTV_RT in (0.6, 0.8]
+and CLLTRL_RL_TYP = CLLTRL_RL_TYP_1 -- Collateral received [Cube: CLLTRL_RL_EIL]
+and exists ( -- Check wether for each instrument there exists at least one related collateral of immovable property type, regardless of other collaterals.
+select * -- Source cube: CLLTRL_EIL
+where CLLTRL_TYP in 
+(
+TYP_PRTCTN_10, 
+TYP_PRTCTN_106, 
+TYP_PRTCTN_107, 
+TYP_PRTCTN_108
+) -- Commercial real estate collateral; Offices and commercial premises not related to land collateral; Land excluding agriculture; Land including agriculture 
+); -- Note on collateral linkage: The variable CLLTRL_TYP refers to collateral records (CLLTRL_ID) stored in CLLTRL_EIL. The applicable collateral is determined based on the relationship between exposures and collateral defined in the data model. For Loans and Advances, collateral is associated with the covered instruments via INSTRMNT_CLLTRL_ASSGNMNT_EIL. Therefore, the collateral conditions (e.g. on CLLTRL_TYP) apply only to collateral linked to the instruments selected by the filtering criteria above.
+-- For exposures treated as Loans but represented as Non‑negotiable Debt Securities, collateral is associated via LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT_EIL, where CLLTRL_ID corresponds to a SCRTY_ID. In this case, the collateral conditions apply to collateral linked to the selected security positions. The conditions using EXISTS / NOT EXISTS are therefore to be evaluated at the level of each relevant Loan and Advance instrument or security position, based on these relationships.",,2026-03-01,9999-12-31
+R_F_18.02.c_R0090,,GEN,FREEBIRD,R_F_18.02.c_R0090,R_F_18.02.c_R0090,Generating F_18.02.c - Households: Loans collateralised by residential immovable property: Of which: Loans with LTV ratio higher than 80% and less than or equal to 100%,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_711,
+INSTTTNL_SCTR = INSTTTNL_SCTR_S1_A,
+CRRNT_LTV_RT_BND = LTV_RT_BND_2,
+CLLTRLZD = CLLTRLZD_11 -- Collateralized by commercial immovable property
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117
+and
+(
+ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_44, ACCNTNG_CLSSFCTN_49, ACCNTNG_CLSSFCTN_7, ACCNTNG_CLSSFCTN_9, ACCNTNG_CLSSFCTN_77, ACCNTNG_CLSSFCTN_73, ACCNTNG_CLSSFCTN_74)
+or
+(ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_41, ACCNTNG_CLSSFCTN_4, ACCNTNG_CLSSFCTN_8, ACCNTNG_CLSSFCTN_6)
+and HLD_SL_INDCTR = HLD_SL_INDCTR_2)
+)
+and INSTTTNL_SCTR in 
+(
+INSTTTNL_SCTR_S14_A, 
+INSTTTNL_SCTR_S14_B, 
+INSTTTNL_SCTR_S15
+)
+and (
+(ENTTY_RL_TYP in 
+(
+ENTTY_RL_TYP_20,
+ENTTY_RL_TYP_28
+) -- Seller; Loan debtor [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_DBTR_INDCTR = MN_DBTR_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_27  -- Deposit taking corporation [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_DPST_TKNG_CRPRTN_INDCTR = MN_DPST_TKNG_CRPRTN_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_19  -- Lessee [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_LSS_INDCTR = MN_LSS_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_8  -- Issuer [Cube: SCRTY_ENTTY_RL_ASSGNMNT_EIL]
+and PRMRY_ISSR_INDCTR = PRMRY_ISSR_INDCTR_1))
+and CRRNT_LTV_RT in (0.8, 1]
+and CLLTRL_RL_TYP = CLLTRL_RL_TYP_1 -- Collateral received [Cube: CLLTRL_RL_EIL]
+and exists ( -- Check wether for each instrument there exists at least one related collateral of immovable property type, regardless of other collaterals.
+select * -- Source cube: CLLTRL_EIL
+where CLLTRL_TYP in 
+(
+TYP_PRTCTN_10, 
+TYP_PRTCTN_106, 
+TYP_PRTCTN_107, 
+TYP_PRTCTN_108
+) -- Commercial real estate collateral; Offices and commercial premises not related to land collateral; Land excluding agriculture; Land including agriculture 
+); -- Note on collateral linkage: The variable CLLTRL_TYP refers to collateral records (CLLTRL_ID) stored in CLLTRL_EIL. The applicable collateral is determined based on the relationship between exposures and collateral defined in the data model. For Loans and Advances, collateral is associated with the covered instruments via INSTRMNT_CLLTRL_ASSGNMNT_EIL. Therefore, the collateral conditions (e.g. on CLLTRL_TYP) apply only to collateral linked to the instruments selected by the filtering criteria above.
+-- For exposures treated as Loans but represented as Non‑negotiable Debt Securities, collateral is associated via LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT_EIL, where CLLTRL_ID corresponds to a SCRTY_ID. In this case, the collateral conditions apply to collateral linked to the selected security positions. The conditions using EXISTS / NOT EXISTS are therefore to be evaluated at the level of each relevant Loan and Advance instrument or security position, based on these relationships.",,2026-03-01,9999-12-31
+R_F_18.02.c_R0100,,GEN,FREEBIRD,R_F_18.02.c_R0100,R_F_18.02.c_R0100,Generating F_18.02.c - Households: Loans collateralised by residential immovable property: Of which: Loans with LTV ratio higher than 100%,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_711,
+INSTTTNL_SCTR = INSTTTNL_SCTR_S1_A,
+CRRNT_LTV_RT_BND = LTV_RT_BND_3,
+CLLTRLZD = CLLTRLZD_11 -- Collateralized by commercial immovable property
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117
+and
+(
+ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_44, ACCNTNG_CLSSFCTN_49, ACCNTNG_CLSSFCTN_7, ACCNTNG_CLSSFCTN_9, ACCNTNG_CLSSFCTN_77, ACCNTNG_CLSSFCTN_73, ACCNTNG_CLSSFCTN_74)
+or
+(ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_41, ACCNTNG_CLSSFCTN_4, ACCNTNG_CLSSFCTN_8, ACCNTNG_CLSSFCTN_6)
+and HLD_SL_INDCTR = HLD_SL_INDCTR_2)
+)
+and INSTTTNL_SCTR in 
+(
+INSTTTNL_SCTR_S14_A, 
+INSTTTNL_SCTR_S14_B, 
+INSTTTNL_SCTR_S15
+)
+and (
+(ENTTY_RL_TYP in 
+(
+ENTTY_RL_TYP_20,
+ENTTY_RL_TYP_28
+) -- Seller; Loan debtor [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_DBTR_INDCTR = MN_DBTR_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_27  -- Deposit taking corporation [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_DPST_TKNG_CRPRTN_INDCTR = MN_DPST_TKNG_CRPRTN_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_19  -- Lessee [Cube: INSTRMNT_ENTTY_RL_ASSGNMNT_EIL]
+and MN_LSS_INDCTR = MN_LSS_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_8  -- Issuer [Cube: SCRTY_ENTTY_RL_ASSGNMNT_EIL]
+and PRMRY_ISSR_INDCTR = PRMRY_ISSR_INDCTR_1))
+and CRRNT_LTV_RT > 1
+and CLLTRL_RL_TYP = CLLTRL_RL_TYP_1 -- Collateral received [Cube: CLLTRL_RL_EIL]
+and exists ( -- Check wether for each instrument there exists at least one related collateral of immovable property type, regardless of other collaterals.
+select * -- Source cube: CLLTRL_EIL
+where CLLTRL_TYP in 
+(
+TYP_PRTCTN_10, 
+TYP_PRTCTN_106, 
+TYP_PRTCTN_107, 
+TYP_PRTCTN_108
+) -- Commercial real estate collateral; Offices and commercial premises not related to land collateral; Land excluding agriculture; Land including agriculture 
+); -- Note on collateral linkage: The variable CLLTRL_TYP refers to collateral records (CLLTRL_ID) stored in CLLTRL_EIL. The applicable collateral is determined based on the relationship between exposures and collateral defined in the data model. For Loans and Advances, collateral is associated with the covered instruments via INSTRMNT_CLLTRL_ASSGNMNT_EIL. Therefore, the collateral conditions (e.g. on CLLTRL_TYP) apply only to collateral linked to the instruments selected by the filtering criteria above.
+-- For exposures treated as Loans but represented as Non‑negotiable Debt Securities, collateral is associated via LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT_EIL, where CLLTRL_ID corresponds to a SCRTY_ID. In this case, the collateral conditions apply to collateral linked to the selected security positions. The conditions using EXISTS / NOT EXISTS are therefore to be evaluated at the level of each relevant Loan and Advance instrument or security position, based on these relationships.",,2026-03-01,9999-12-31
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,Populate Protection allocated value (PRTCTN_ALLCTD_VL) for the TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT slice in report F 18.02.c,PRTCTN_ALLCTD_VL,Populate Protection allocated value (PRTCTN_ALLCTD_VL) for the TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def PRTCTN_ALLCTD_VL(self):
+		return self.FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT.PRTCTN_ALLCTD_VL
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT__CMMRCL_RL_ESTT_LN_INDCTR,,GEN,FREEBIRD,Populate Commercial real estate loan indicator (CMMRCL_RL_ESTT_LN_INDCTR) for the TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT slice in report F 18.02.c,CMMRCL_RL_ESTT_LN_INDCTR,Populate Commercial real estate loan indicator (CMMRCL_RL_ESTT_LN_INDCTR) for the TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT.CMMRCL_RL_ESTT_LN_INDCTR""})
+	def CMMRCL_RL_ESTT_LN_INDCTR(self):
+		return self.INSTRMNT.CMMRCL_RL_ESTT_LN_INDCTR
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT__INSTRMNT_TYP_PRDCT,,GEN,FREEBIRD,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT slice in report F 18.02.c,INSTRMNT_TYP_PRDCT,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT.INSTRMNT_TYP_PRDCT""})
+	def INSTRMNT_TYP_PRDCT(self):
+		return self.INSTRMNT.INSTRMNT_TYP_PRDCT
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT slice in report F 18.02.c,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT_RL.ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return self.INSTRMNT_RL.ACCNTNG_CLSSFCTN
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT__PRFRMNG_STTS,,GEN,FREEBIRD,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT slice in report F 18.02.c,PRFRMNG_STTS,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT_RL.PRFRMNG_STTS""})
+	def PRFRMNG_STTS(self):
+		return self.INSTRMNT_RL.PRFRMNG_STTS
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,Populate Protection allocated value (PRTCTN_ALLCTD_VL) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT slice in report F 18.02.c,PRTCTN_ALLCTD_VL,Populate Protection allocated value (PRTCTN_ALLCTD_VL) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT_CLLTRL_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def PRTCTN_ALLCTD_VL(self):
+		return self.INSTRMNT_CLLTRL_ASSGNMNT.PRTCTN_ALLCTD_VL
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT__CMMRCL_RL_ESTT_LN_INDCTR,,GEN,FREEBIRD,Populate Commercial real estate loan indicator (CMMRCL_RL_ESTT_LN_INDCTR) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT slice in report F 18.02.c,CMMRCL_RL_ESTT_LN_INDCTR,Populate Commercial real estate loan indicator (CMMRCL_RL_ESTT_LN_INDCTR) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT.CMMRCL_RL_ESTT_LN_INDCTR""})
+	def CMMRCL_RL_ESTT_LN_INDCTR(self):
+		return self.INSTRMNT.CMMRCL_RL_ESTT_LN_INDCTR
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT__INSTRMNT_TYP_PRDCT,,GEN,FREEBIRD,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT slice in report F 18.02.c,INSTRMNT_TYP_PRDCT,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT.INSTRMNT_TYP_PRDCT""})
+	def INSTRMNT_TYP_PRDCT(self):
+		return self.INSTRMNT.INSTRMNT_TYP_PRDCT
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT slice in report F 18.02.c,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT_RL.ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return self.INSTRMNT_RL.ACCNTNG_CLSSFCTN
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT__INSTTTNL_SCTR,,GEN,FREEBIRD,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT slice in report F 18.02.c,INSTTTNL_SCTR,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""PRTY.INSTTTNL_SCTR""})
+	def INSTTTNL_SCTR(self):
+		return self.PRTY.INSTTTNL_SCTR
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT__ENTRPRS_SZ,,GEN,FREEBIRD,Populate Enterprise size (ENTRPRS_SZ) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT slice in report F 18.02.c,ENTRPRS_SZ,Populate Enterprise size (ENTRPRS_SZ) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""PRTY.ENTRPRS_SZ""})
+	def ENTRPRS_SZ(self):
+		return self.PRTY.ENTRPRS_SZ
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,Populate Protection allocated value (PRTCTN_ALLCTD_VL) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT slice in report F 18.02.c,PRTCTN_ALLCTD_VL,Populate Protection allocated value (PRTCTN_ALLCTD_VL) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def PRTCTN_ALLCTD_VL(self):
+		return self.INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT__CMMRCL_RL_ESTT_LN_INDCTR,,GEN,FREEBIRD,Populate Commercial real estate loan indicator (CMMRCL_RL_ESTT_LN_INDCTR) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT slice in report F 18.02.c,CMMRCL_RL_ESTT_LN_INDCTR,Populate Commercial real estate loan indicator (CMMRCL_RL_ESTT_LN_INDCTR) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT.CMMRCL_RL_ESTT_LN_INDCTR""})
+	def CMMRCL_RL_ESTT_LN_INDCTR(self):
+		return self.INSTRMNT.CMMRCL_RL_ESTT_LN_INDCTR
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT__INSTRMNT_TYP_PRDCT,,GEN,FREEBIRD,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT slice in report F 18.02.c,INSTRMNT_TYP_PRDCT,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT.INSTRMNT_TYP_PRDCT""})
+	def INSTRMNT_TYP_PRDCT(self):
+		return self.INSTRMNT.INSTRMNT_TYP_PRDCT
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT__INSTTTNL_SCTR,,GEN,FREEBIRD,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT slice in report F 18.02.c,INSTTTNL_SCTR,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""PRTY.INSTTTNL_SCTR""})
+	def INSTTTNL_SCTR(self):
+		return self.PRTY.INSTTTNL_SCTR
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT__PRFRMNG_STTS,,GEN,FREEBIRD,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT slice in report F 18.02.c,PRFRMNG_STTS,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""PRTY.PRFRMNG_STTS""})
+	def PRFRMNG_STTS(self):
+		return self.PRTY.PRFRMNG_STTS
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT__ENTRPRS_SZ,,GEN,FREEBIRD,Populate Enterprise size (ENTRPRS_SZ) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT slice in report F 18.02.c,ENTRPRS_SZ,Populate Enterprise size (ENTRPRS_SZ) for the TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""PRTY.ENTRPRS_SZ""})
+	def ENTRPRS_SZ(self):
+		return self.PRTY.ENTRPRS_SZ
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_INSTRMNT_RL__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_1491_INSTRMNT_RL slice in report F 18.02.c,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_1491_INSTRMNT_RL slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT_RL.ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return self.INSTRMNT_RL.ACCNTNG_CLSSFCTN
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_INSTRMNT_RL__PRFRMNG_STTS,,GEN,FREEBIRD,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_1491_INSTRMNT_RL slice in report F 18.02.c,PRFRMNG_STTS,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_1491_INSTRMNT_RL slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT_RL.PRFRMNG_STTS""})
+	def PRFRMNG_STTS(self):
+		return self.INSTRMNT_RL.PRFRMNG_STTS
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_INSTRMNT_RL__CMMRCL_RL_ESTT_LN_INDCTR,,GEN,FREEBIRD,Populate Commercial real estate loan indicator (CMMRCL_RL_ESTT_LN_INDCTR) for the TYP_INSTRMNT_1491_INSTRMNT_RL slice in report F 18.02.c,CMMRCL_RL_ESTT_LN_INDCTR,Populate Commercial real estate loan indicator (CMMRCL_RL_ESTT_LN_INDCTR) for the TYP_INSTRMNT_1491_INSTRMNT_RL slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT.CMMRCL_RL_ESTT_LN_INDCTR""})
+	def CMMRCL_RL_ESTT_LN_INDCTR(self):
+		return self.INSTRMNT.CMMRCL_RL_ESTT_LN_INDCTR
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_INSTRMNT_RL__INSTRMNT_TYP_PRDCT,,GEN,FREEBIRD,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_1491_INSTRMNT_RL slice in report F 18.02.c,INSTRMNT_TYP_PRDCT,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_1491_INSTRMNT_RL slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT.INSTRMNT_TYP_PRDCT""})
+	def INSTRMNT_TYP_PRDCT(self):
+		return self.INSTRMNT.INSTRMNT_TYP_PRDCT
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_INSTRMNT_RL__INSTTTNL_SCTR,,GEN,FREEBIRD,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_1491_INSTRMNT_RL slice in report F 18.02.c,INSTTTNL_SCTR,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_1491_INSTRMNT_RL slice in report F 18.02.c,"	@lineage(dependencies={""PRTY.INSTTTNL_SCTR""})
+	def INSTTTNL_SCTR(self):
+		return self.PRTY.INSTTTNL_SCTR
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1491_INSTRMNT_RL__ENTRPRS_SZ,,GEN,FREEBIRD,Populate Enterprise size (ENTRPRS_SZ) for the TYP_INSTRMNT_1491_INSTRMNT_RL slice in report F 18.02.c,ENTRPRS_SZ,Populate Enterprise size (ENTRPRS_SZ) for the TYP_INSTRMNT_1491_INSTRMNT_RL slice in report F 18.02.c,"	@lineage(dependencies={""PRTY.ENTRPRS_SZ""})
+	def ENTRPRS_SZ(self):
+		return self.PRTY.ENTRPRS_SZ
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1117_INSTRMNT__CLLTRLZD,,GEN,FREEBIRD,Populate Collateralized (CLLTRLZD) for the TYP_INSTRMNT_1117_INSTRMNT slice in report F 18.02.c,CLLTRLZD,Populate Collateralized (CLLTRLZD) for the TYP_INSTRMNT_1117_INSTRMNT slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT.CLLTRLZD""})
+	def CLLTRLZD(self):
+		return self.INSTRMNT.CLLTRLZD
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1117_INSTRMNT__INSTTTNL_SCTR,,GEN,FREEBIRD,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_1117_INSTRMNT slice in report F 18.02.c,INSTTTNL_SCTR,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_1117_INSTRMNT slice in report F 18.02.c,"	@lineage(dependencies={""PRTY.INSTTTNL_SCTR""})
+	def INSTTTNL_SCTR(self):
+		return self.PRTY.INSTTTNL_SCTR
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1117_INSTRMNT_RL__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 18.02.c,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT_RL.ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return self.INSTRMNT_RL.ACCNTNG_CLSSFCTN
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1117_INSTRMNT_RL__PRFRMNG_STTS,,GEN,FREEBIRD,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 18.02.c,PRFRMNG_STTS,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT_RL.PRFRMNG_STTS""})
+	def PRFRMNG_STTS(self):
+		return self.INSTRMNT_RL.PRFRMNG_STTS
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1117_INSTRMNT_RL__TYP_FNNCL_ASST_INSTRMNT_ANNX_V,,GEN,FREEBIRD,Populate Type of Financial Asset Instrument according to Annex V (TYP_FNNCL_ASST_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 18.02.c,TYP_FNNCL_ASST_INSTRMNT_ANNX_V,Populate Type of Financial Asset Instrument according to Annex V (TYP_FNNCL_ASST_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT_RL.TYP_FNNCL_ASST_INSTRMNT_ANNX_V""})
+	def TYP_FNNCL_ASST_INSTRMNT_ANNX_V(self):
+		return self.INSTRMNT_RL.TYP_FNNCL_ASST_INSTRMNT_ANNX_V
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1117_INSTRMNT_RL__CLLTRLZD,,GEN,FREEBIRD,Populate Collateralized (CLLTRLZD) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 18.02.c,CLLTRLZD,Populate Collateralized (CLLTRLZD) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 18.02.c,"	@lineage(dependencies={""INSTRMNT.CLLTRLZD""})
+	def CLLTRLZD(self):
+		return self.INSTRMNT.CLLTRLZD
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1117_INSTRMNT_RL__INSTTTNL_SCTR,,GEN,FREEBIRD,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 18.02.c,INSTTTNL_SCTR,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 18.02.c,"	@lineage(dependencies={""PRTY.INSTTTNL_SCTR""})
+	def INSTTTNL_SCTR(self):
+		return self.PRTY.INSTTTNL_SCTR
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,Populate Protection allocated value (PRTCTN_ALLCTD_VL) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT slice in report F 18.02.c,PRTCTN_ALLCTD_VL,Populate Protection allocated value (PRTCTN_ALLCTD_VL) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def PRTCTN_ALLCTD_VL(self):
+		return self.LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT.PRTCTN_ALLCTD_VL
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT slice in report F 18.02.c,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return self.LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.ACCNTNG_CLSSFCTN
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT__TYP_FNNCL_ASST_INSTRMNT_ANNX_V,,GEN,FREEBIRD,Populate Type of Financial Asset Instrument according to Annex V (TYP_FNNCL_ASST_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT slice in report F 18.02.c,TYP_FNNCL_ASST_INSTRMNT_ANNX_V,Populate Type of Financial Asset Instrument according to Annex V (TYP_FNNCL_ASST_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.TYP_FNNCL_ASST_INSTRMNT_ANNX_V""})
+	def TYP_FNNCL_ASST_INSTRMNT_ANNX_V(self):
+		return self.LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.TYP_FNNCL_ASST_INSTRMNT_ANNX_V
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 18.02.c,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return self.LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.ACCNTNG_CLSSFCTN
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT__TYP_FNNCL_ASST_INSTRMNT_ANNX_V,,GEN,FREEBIRD,Populate Type of Financial Asset Instrument according to Annex V (TYP_FNNCL_ASST_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 18.02.c,TYP_FNNCL_ASST_INSTRMNT_ANNX_V,Populate Type of Financial Asset Instrument according to Annex V (TYP_FNNCL_ASST_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.TYP_FNNCL_ASST_INSTRMNT_ANNX_V""})
+	def TYP_FNNCL_ASST_INSTRMNT_ANNX_V(self):
+		return self.LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.TYP_FNNCL_ASST_INSTRMNT_ANNX_V
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT__INSTTTNL_SCTR,,GEN,FREEBIRD,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 18.02.c,INSTTTNL_SCTR,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""PRTY.INSTTTNL_SCTR""})
+	def INSTTTNL_SCTR(self):
+		return self.PRTY.INSTTTNL_SCTR
+",,,
+BIRD_EX_VALUE__F_18.02.c_OL__TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT__PRFRMNG_STTS,,GEN,FREEBIRD,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 18.02.c,PRFRMNG_STTS,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 18.02.c,"	@lineage(dependencies={""SCRTY_EXCHNG_TRDBL_DRVTV.DBT_SCRTY_PRFRMNG_STTS_TYP""})
+	def PRFRMNG_STTS(self):
+		return {'19': '11', '20': '1'}.get(self.SCRTY_EXCHNG_TRDBL_DRVTV.DBT_SCRTY_PRFRMNG_STTS_TYP)
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0010_C0330_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0010, column 0330 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0010, column 0330 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT.PRTCTN_ALLCTD_VL"", ""TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT.PRTCTN_ALLCTD_VL"", ""TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0010_C0340_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0010, column 0340 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0010, column 0340 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT.PRTCTN_ALLCTD_VL"", ""TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT.PRTCTN_ALLCTD_VL"", ""TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0020_C0330_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0020, column 0330 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0020, column 0330 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT.PRTCTN_ALLCTD_VL"", ""TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT.PRTCTN_ALLCTD_VL"", ""TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0020_C0340_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0020, column 0340 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0020, column 0340 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1491_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT.PRTCTN_ALLCTD_VL"", ""TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_ASSGNMNT.PRTCTN_ALLCTD_VL"", ""TYP_INSTRMNT_1491_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0030_C0330_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0030, column 0330 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0030, column 0330 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0030_C0340_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0030, column 0340 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0030, column 0340 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0040_C0330_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0040, column 0330 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0040, column 0330 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0040_C0340_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0040, column 0340 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0040, column 0340 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0050_C0330_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0050, column 0330 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0050, column 0330 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0050_C0340_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0050, column 0340 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0050, column 0340 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0060_C0330_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0060, column 0330 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0060, column 0330 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0060_C0340_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0060, column 0340 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0060, column 0340 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0070_C0330_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0070, column 0330 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0070, column 0330 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0070_C0340_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0070, column 0340 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0070, column 0340 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0080_C0330_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0080, column 0330 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0080, column 0330 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0080_C0340_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0080, column 0340 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0080, column 0340 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0090_C0330_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0090, column 0330 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0090, column 0330 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0090_C0340_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0090, column 0340 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0090, column 0340 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0100_C0330_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0100, column 0330 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0100, column 0330 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.02.c_R0100_C0340_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0100, column 0340 (F 18.02.c)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0100, column 0340 (F 18.02.c)","	@lineage(dependencies={""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_CLLTRL_RCVD_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_02_c_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
